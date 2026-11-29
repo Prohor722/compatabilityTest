@@ -45,7 +45,9 @@
             </div>
             <div class="btns">
                 <button class="btn primary" data-act="restart">Restart</button>
-                <button class="btn ghost" data-act="home">Leave room</button>
+                <a href="{{ route('home') }}" >
+                    <button class="btn ghost" data-act="home">Leave room</button>
+                </a>
             </div>
         </div>
 @endsection
