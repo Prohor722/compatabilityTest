@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GameController;
 
 Route::get('/', function () {
     return view('home');
@@ -14,6 +15,8 @@ Route::get('/step-1/', function() {
     $id = 1;
     return view('game.user1.step_1', compact('id'));
 })->name('game.step_1');
+
+Route::post('/step-1/', [GameController::class, 'startGame'])->name('game.step_1.post');
 
 Route::get('/step-2', function () {
     $id = 2;

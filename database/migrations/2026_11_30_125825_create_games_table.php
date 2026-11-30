@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('games', function (Blueprint $table) {
             $table->id();
+            $table->string('player1_id');
+            $table->string('player2_id');
+            $table->json('questions')->nullable();
             $table->timestamps();
         });
     }
