@@ -11,7 +11,7 @@ Route::get('/test', function () {
     return "Welcome To Test Page";
 });
 
-Route::get('/step-1/', function() {
+Route::get('/game', function() {
     $id = 1;
     return view('game.user1.step_1', compact('id'));
 })->name('game.step_1');
