@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Game;
 use App\Models\Player;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 class GameController extends Controller
 {
@@ -68,6 +70,12 @@ class GameController extends Controller
     {
         $player1_name = $request->input('player1_name');
         $player2_name = $request->input('player2_name');
+
+        Validator::make($request->all(), [
+            'player1_name' => 'required|string|max:24',
+            'player2_name' => 'required|string|max:24',
+        ])->validate();
+
         $player1_id = uniqid();
         $player2_id = uniqid();
 
@@ -82,6 +90,14 @@ class GameController extends Controller
             ]
         ]);
 
-        dd(Player::all()->toArray());
+        $game = Game::create([
+            'player1_id' => $player1_id,
+            'player2_id' => $player2_id,
+        ]);
+
+        $gameId = $game->toArray()['id'];
+
+        Session::put('gameId', $gameId);
+        return redirect()->route('game.step_2', ['gameId' => $gameId]);
     }
 }
