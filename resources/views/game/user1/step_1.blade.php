@@ -11,7 +11,8 @@
                 @csrf
                 <div style="display:flex;flex-direction:column;gap:16px">
                     <div class="field"><label for="n1">Your name</label>
-                        <input type="text" id="n1" name="player1_name" maxlength="24" autocomplete="off" value="">
+                        <input type="text" id="n1" name="player1_name" maxlength="24"
+                         autocomplete="off" value="{{ old('player1_name') }}">
                     </div>
     
                     @error('player1_name')
@@ -19,7 +20,8 @@
                     @enderror
 
                     <div class="field"><label for="n2">Your partner's name</label>
-                        <input type="text" id="n2" name="player2_name" maxlength="24" autocomplete="off" value="">
+                        <input type="text" id="n2" name="player2_name" maxlength="24" 
+                        autocomplete="off" value="{{ old('player2_name') }}">
                     </div>
     
                     @error('player2_name')
@@ -29,8 +31,6 @@
                     <p class="err" id="err" role="alert"></p>
                     <div class="btns">
                         <button class="btn ghost" type="button" data-act="home">Back</button>
-                        {{-- <a href="{{ route('game.step_2') }}"> --}}
-                            {{-- </a> --}}
                         <button class="btn primary" type="submit">Continue</button>
                     </div>
                 </div>

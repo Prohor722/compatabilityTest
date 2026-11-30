@@ -72,9 +72,16 @@ class GameController extends Controller
         $player2_name = $request->input('player2_name');
 
         Validator::make($request->all(), [
-            'player1_name' => 'required|string|max:24',
-            'player2_name' => 'required|string|max:24',
-        ])->validate();
+            'player1_name' => 'required|string|max:24|min:3',
+            'player2_name' => 'required|string|max:24|min:3',
+        ],
+        [
+            'player1_name.required' => 'Your name is required',
+            'player2_name.required' => 'Your partner\'s name is required',
+            'player1_name.min' => 'Your name must be at least 3 characters long.',
+            'player2_name.min' => 'Your partner\'s name must be at least 3 characters long.',
+        ]
+        )->validate();
 
         $player1_id = uniqid();
         $player2_id = uniqid();
