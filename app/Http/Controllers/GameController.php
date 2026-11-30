@@ -10,57 +10,36 @@ use Illuminate\Support\Facades\Validator;
 
 class GameController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         //
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
+    
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         //
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Game $player)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Game $player)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Game $player)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Game $player)
     {
         //
@@ -105,6 +84,22 @@ class GameController extends Controller
         $gameId = $game->toArray()['id'];
 
         Session::put('gameId', $gameId);
-        return redirect()->route('game.step_2', ['gameId' => $gameId]);
+        Session::put('userName', $player1_name);
+        Session::put('partnerName', $player2_name);
+        
+        $questions = [
+            'Do you like to travel?',
+            'Would you put me in your top most priority list?',
+            'Do you prefer money over love?',
+        ];
+
+        $partnerName = $player2_name;
+        $id = 2;
+
+        return view('game.user1.step_2', compact('questions', 'partnerName', 'id'));
+    }
+
+    public function questionsPage($gameId) {
+
     }
 }

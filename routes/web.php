@@ -18,17 +18,15 @@ Route::get('/step-1/', function() {
 
 Route::post('/step-1/', [GameController::class, 'startGame'])->name('game.step_1.post');
 
-Route::get('/step-2', function () {
-    $id = 2;
-    $questions = [
-        'Do you like to travel?',
-        'Would you put me in your top most priority list?',
-        'Do you prefer money over love?',
-    ];
-    $partner2 = 'Partner-2';
+// Route::get('/step-2', function () {
+//     $id = 2;
+//     $partner2 = 'Partner-2';
+//     $questions = request()->query('questions');
 
-    return view('game.user1.step_2', compact('id', 'questions', 'partner2'));
-})->name('game.step_2');
+//     // dd($questions);
+
+//     return view('game.user1.step_2', compact('id', 'questions', 'partner2'));
+// })->name('game.step_2');
 
 Route::get('/step-3', function () {
     $id = 3;

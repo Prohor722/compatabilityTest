@@ -18,6 +18,7 @@
             </button>
         </a>
         <span id="roomchip"></span>
+
     </header>
     <div class="main">
         @include('game.user1.topbar')

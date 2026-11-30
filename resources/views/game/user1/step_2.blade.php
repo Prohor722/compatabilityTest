@@ -1,10 +1,17 @@
 @extends('game.user1.user1_layout')
 
 @section('user1-contents')
+
+
     <div class="panel add-ques-section">
         <div>
-            <h2>Add your own questions</h2>
-            <p class="sub">Ask what you really want to know. {{ $partner2 }} can add some too when they join.</p>
+            <h2>Add your own question</h2>
+            <p class="sub">Ask what you really want to know. 
+                <i>
+                    <strong>{{ $partnerName }}</strong>
+                </i>
+                 can add some too when they join.
+            </p>
         </div>
         <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"></circle>
