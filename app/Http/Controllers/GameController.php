@@ -99,7 +99,7 @@ class GameController extends Controller
         return view('game.user1.step_2', compact('questions', 'partnerName', 'id'));
     }
 
-    public function questionsPage($gameId) {
-
+    public function questionsStore(Request $req) {
+        
     }
 }

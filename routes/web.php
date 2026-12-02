@@ -16,17 +16,8 @@ Route::get('/game', function() {
     return view('game.user1.step_1', compact('id'));
 })->name('game.step_1');
 
-Route::post('/step-1/', [GameController::class, 'startGame'])->name('game.step_1.post');
-
-// Route::get('/step-2', function () {
-//     $id = 2;
-//     $partner2 = 'Partner-2';
-//     $questions = request()->query('questions');
-
-//     // dd($questions);
-
-//     return view('game.user1.step_2', compact('id', 'questions', 'partner2'));
-// })->name('game.step_2');
+Route::post('/game', [GameController::class, 'startGame'])->name('game.step_1.post');
+Route::post('/game/questions-submit', [GameController::class, 'questionsStore'])->name('game.step_1.post');
 
 Route::get('/step-3', function () {
     $id = 3;
