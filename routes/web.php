@@ -36,11 +36,6 @@ Route::get('/step-4', function () {
     return view('game.user1.step_4', compact('id', 'partner2', 'code', 'url', 'message'));
 })->name('game.step_4');
 
-// Route::get('/join-page', function () {
-//     $id = 1;
-//     return view('game.join_page_home', compact('id'));
-// })->name('game.join_page');
-
 Route::get('/join-page-1', function () {
     $id = 1;
     $partner1  = 'Partner-1';
