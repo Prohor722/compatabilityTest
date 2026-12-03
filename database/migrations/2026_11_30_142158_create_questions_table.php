@@ -18,8 +18,7 @@ return new class extends Migration
               ->constrained('players')
               ->onDelete('cascade');
             $table->foreignId('game_id')
-              ->constrained('games')
-              ->onDelete('cascade');
+              ->constrained('games');
             $table->timestamps();
         });
     }
