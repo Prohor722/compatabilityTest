@@ -11,6 +11,8 @@ class QuestionController extends Controller
     {
         $question = new Question();
         $question->question_text = $request->input('question_text');
+        $question->player_id = $request->input('player_id');
+        $question->game_id = $request->input('game_id');
         $question->save();
 
         return response()->json(['message' => 'Question added successfully']);
