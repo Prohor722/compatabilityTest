@@ -1,16 +1,14 @@
 @extends('game.user1.user1_layout')
 
 @section('user1-contents')
-
-
     <div class="panel add-ques-section">
         <div>
             <h2>Add your own question</h2>
-            <p class="sub">Ask what you really want to know. 
+            <p class="sub">Ask what you really want to know.
                 <i>
                     <strong>{{ $partnerName }}</strong>
                 </i>
-                 can add some too when they join.
+                can add some too when they join.
             </p>
         </div>
         <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -22,15 +20,20 @@
         </div>
         <form id="fQ" novalidate="">
             <div class="addrow">
-                <div class="field"><label for="qin">Your question</label><input type="text" id="qin"
-                        maxlength="140" autocomplete="off" placeholder="Do you want a dog someday?"></div><button
-                    class="btn primary" type="button" style="margin-top:26px">Add</button>
+                <div class="field">
+                    <label for="qin">Your question</label>
+                    <input type="text" id="qin" maxlength="140" autocomplete="off"
+                        placeholder="Do you want a dog someday?">
+                </div>
+                <button onclick="addQuestion()" class="btn primary" type="button" style="margin-top:26px">
+                    Add
+                </button>
             </div>
             <p class="warn" id="warn" aria-live="polite"></p>
             <p class="err" id="err" role="alert"></p>
         </form>
         <div>
-            @if(count($questions) > 0)
+            @if (count($questions) > 0)
                 <p class="count" id="qcount">{{ count($questions) }} question's added</p>
             @endif
             <div id="qlist" style="margin-top:8px">
