@@ -26,6 +26,10 @@
     </div>
 </body>
 
-<footer></footer>
+<footer>
+    @if (file_exists(public_path('js/my-custom.js')))
+        <script src="{{ asset('js/my-custom.js') }}"></script>
+    @endif
+</footer>
 
 </html>
