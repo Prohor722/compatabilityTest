@@ -86,6 +86,7 @@ class GameController extends Controller
         Session::put('gameId', $gameId);
         Session::put('userName', $player1_name);
         Session::put('partnerName', $player2_name);
+        Session::put('player_id', $player1_id);
         
         $questions = [
             'Do you like to travel?',
@@ -95,8 +96,10 @@ class GameController extends Controller
 
         $partnerName = $player2_name;
         $id = 2;
+        $player_id = $player1_id;
 
-        return view('game.user1.step_2', compact('questions', 'partnerName', 'id'));
+        // dd($player_id);
+        return view('game.user1.step_2', compact('questions', 'partnerName', 'id', 'gameId', 'player_id'));
     }
 
     public function questionsStore(Request $req) {

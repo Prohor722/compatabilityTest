@@ -18,13 +18,13 @@
             <div><b>Every question must have a Yes or No answer.</b><br>Good: "Do you like staying in on Fridays?" Not
                 good: "What is your dream holiday?"</div>
         </div>
-        
+
         <form id="fQ" action="{{ route('questions.store') }}" method="POST" novalidate>
             @csrf
 
             <!-- Hidden values -->
-            <input type="hidden" id="game_id" value="{{ $gameId }}">
-            <input type="hidden" id="player_id" value="{{ $playerId }}">
+            <input type="hidden" id="game_id" value="{{ session('gameId') }}">
+            <input type="hidden" id="player_id" value="{{ session('player_id') }}">
 
             <div class="addrow">
                 <div class="field">
