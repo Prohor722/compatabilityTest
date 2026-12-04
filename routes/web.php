@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GameController;
+use App\Http\Controllers\QuestionController;
 
 Route::get('/', function () {
     return view('home');
@@ -103,3 +104,6 @@ Route::get('/wait-to-reveal', function () {
 Route::get('/full-reveal', function () {
     return view('game.questions.full_reveal_page');
 })->name('game.full_reveal');
+
+Route::post('/questions', [QuestionController::class, 'addQues'])
+    ->name('questions.store');

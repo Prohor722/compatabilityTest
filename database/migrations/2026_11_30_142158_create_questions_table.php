@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('questions', function (Blueprint $table) {
             $table->id();
-            $table->string('question_text');
+            $table->string('question');
             $table->foreignId('player_id')
               ->constrained('players')
               ->onDelete('cascade');
