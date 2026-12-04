@@ -18,20 +18,30 @@
             <div><b>Every question must have a Yes or No answer.</b><br>Good: "Do you like staying in on Fridays?" Not
                 good: "What is your dream holiday?"</div>
         </div>
-        <form id="fQ" novalidate="">
+        
+        <form id="fQ" action="{{ route('questions.store') }}" method="POST" novalidate>
+            @csrf
+
+            <!-- Hidden values -->
+            <input type="hidden" id="game_id" value="{{ $gameId }}">
+            <input type="hidden" id="player_id" value="{{ $playerId }}">
+
             <div class="addrow">
                 <div class="field">
                     <label for="qin">Your question</label>
                     <input type="text" id="qin" maxlength="140" autocomplete="off"
                         placeholder="Do you want a dog someday?">
                 </div>
-                <button onclick="addQuestion()" class="btn primary" type="button" style="margin-top:26px">
+
+                <button onclick="addQuestion()" class="btn primary" type="button">
                     Add
                 </button>
             </div>
+
             <p class="warn" id="warn" aria-live="polite"></p>
             <p class="err" id="err" role="alert"></p>
         </form>
+
         <div>
             @if (count($questions) > 0)
                 <p class="count" id="qcount">{{ count($questions) }} question's added</p>
