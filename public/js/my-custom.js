@@ -1,11 +1,95 @@
-function addQuestion() {
-    return (
-        noteBox() +
-        '<form id="fQ" novalidate><div class="addrow"><div class="field"><label for="qin">Your question</label><input type="text" id="qin" maxlength="140" autocomplete="off" placeholder="Do you want a dog someday?"></div><button class="btn primary" type="submit" style="margin-top:26px">Add</button></div><p class="warn" id="warn" aria-live="polite"></p><p class="err" id="err" role="alert"></p></form>' +
-        '<div><p class="count" id="qcount"></p><div id="qlist" style="margin-top:8px"></div></div>'
-    );
+
+async function addQuestion() {
+
+    // Get input values
+    const questionInput = document.getElementById('qin');
+    const question = questionInput.value.trim();
+
+    const gameId = document.getElementById('game_id').value;
+    const playerId = document.getElementById('player_id').value;
+
+    const form = document.getElementById('fQ');
+
+    const warn = document.getElementById('warn');
+    const err = document.getElementById('err');
+
+    // Clear previous messages
+    warn.textContent = '';
+    err.textContent = '';
+
+    // Validate question
+    if (!question) {
+        err.textContent = 'Please enter a question.';
+        return;
+    }
+
+    try {
+
+        // Send POST request to Laravel
+        const response = await fetch(form.action, {
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': form.querySelector('[name="_token"]').value
+            },
+
+            body: JSON.stringify({
+                question: question,
+                game_id: gameId,
+                player_id: playerId
+            })
+        });
+
+        const data = await response.json();
+
+        // Handle validation errors
+        if (!response.ok) {
+            if (response.status === 422) {
+                err.textContent = Object.values(data.errors || {})
+                    .flat()
+                    .join(' ');
+            } else {
+                err.textContent = data.message || 'Something went wrong.';
+            }
+
+            return;
+        }
+
+        // Successfully inserted
+        if (data.success) {
+
+            const ul = document.querySelector('#qlist .qs');
+
+            // Create new list item
+            const li = document.createElement('li');
+
+            const span = document.createElement('span');
+            span.textContent = data.question.question;
+
+            li.appendChild(span);
+
+            // Add to question list
+            ul.appendChild(li);
+
+            // Update question count
+            const count = ul.querySelectorAll('li').length;
+
+            document.getElementById('qcount').textContent =
+                `${count} question${count !== 1 ? 's' : ''} added`;
+
+            // Clear input
+            questionInput.value = '';
+
+            warn.textContent = data.message;
+        }
+
+    } catch (error) {
+
+        console.error(error);
+        err.textContent = 'Unable to connect to the server.';
+
+    }
 }
 
-function noteBox() {
-    return '<div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5" stroke-linecap="round"/></svg><div><b>Every question must have a Yes or No answer.</b><br>Good: "Do you like staying in on Fridays?" Not good: "What is your dream holiday?"</div></div>';
-}
