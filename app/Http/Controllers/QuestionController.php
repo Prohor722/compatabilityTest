@@ -20,7 +20,7 @@ class QuestionController extends Controller
         $validated = $request->validate([
         'question' => 'required|string|max:140',
         'game_id' => 'required|exists:games,id',
-        'player_id' => 'required|exists:players,id',
+        'player_id' => 'required|exists:players,uid',
     ]);
 
     $question = Question::create($validated);
