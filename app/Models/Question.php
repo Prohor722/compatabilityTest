@@ -17,5 +17,8 @@ class Question extends Model
         return $this->belongsTo(Game::class);
     }
 
-    
+    public function player()
+    {
+        return $this->belongsTo(Player::class, 'player_id', 'uid');
+    }
 }
