@@ -11,4 +11,11 @@ class Question extends Model
         'game_id',
         'player_id',
     ];
+
+    public function game()
+    {
+        return $this->belongsTo(Game::class);
+    }
+
+    
 }
