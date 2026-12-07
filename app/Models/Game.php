@@ -12,7 +12,7 @@ class Game extends Model
         'questions',
     ];
 
-    public function player1()
+    public function player()
     {
         return $this->belongsTo(Player::class, 'player1_id', 'uid');
     }
