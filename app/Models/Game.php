@@ -11,4 +11,9 @@ class Game extends Model
         'player2_id',
         'questions',
     ];
+
+    public function player1()
+    {
+        return $this->belongsTo(Player::class, 'player1_id', 'uid');
+    }
 }
