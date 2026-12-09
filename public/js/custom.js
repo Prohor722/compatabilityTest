@@ -86,7 +86,8 @@
         user = null,
         ready = false,
         canWrite = null;
-    var S = {
+    
+        var S = {
         view: "welcome",
         screen: null,
         code: null,
@@ -240,7 +241,7 @@
         }
         requestAnimationFrame(f);
     }
-    
+
     function copyText(text, anchorSel) {
         var done = function () {
             toast("Copied");
@@ -278,6 +279,7 @@
         if (!S.mine.revealed) return "score";
         return "reveal";
     }
+
     function results() {
         var n = qCount(),
             sum = 0,
@@ -302,6 +304,7 @@
             n: n,
         };
     }
+    
     function tier(p) {
         return p >= 90
             ? "In perfect sync"
