@@ -42,9 +42,11 @@
         "Do you like to dance in the kitchen when no one is watching?",
         "Would you want us to have a tradition that only we two share?",
     ];
+    
     var $ = function (s) {
         return document.querySelector(s);
     };
+
     var esc = function (s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
             return {
@@ -56,6 +58,7 @@
             }[c];
         });
     };
+
     var mem = {};
     function sget(k) {
         try {
@@ -64,12 +67,14 @@
         } catch (e) {}
         return mem[k] == null ? null : mem[k];
     }
+
     function sset(k, v) {
         mem[k] = v;
         try {
             sessionStorage.setItem(k, v);
         } catch (e) {}
     }
+
     function sdel(k) {
         delete mem[k];
         try {
@@ -100,6 +105,7 @@
         confirm: false,
         fatal: false,
     };
+
     var main = $("#main");
 
     /* ---------- helpers ---------- */
@@ -112,6 +118,7 @@
             e.classList.remove("on");
         }, 2600);
     }
+
     function shuffle(a) {
         for (var i = a.length - 1; i > 0; i--) {
             var j = Math.floor(Math.random() * (i + 1));
@@ -121,6 +128,7 @@
         }
         return a;
     }
+
     function genCode() {
         var c = "ABCDEFGHJKMNPQRSTUVWXYZ23456789",
             s = "",
@@ -129,15 +137,18 @@
         for (var i = 0; i < 6; i++) s += c[r[i] % c.length];
         return s;
     }
+
     function normCode(v) {
         return String(v || "")
             .toUpperCase()
             .replace(/[^A-Z0-9]/g, "")
             .slice(0, 8);
     }
+
     function clone(o) {
         return JSON.parse(JSON.stringify(o));
     }
+
     var HEART =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.3 5c2 0 3.5 1.1 4.2 2.4h3C14.2 6.1 15.7 5 17.7 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg>';
     function stepper(labels, on) {
@@ -159,23 +170,28 @@
             "</ol>"
         );
     }
+
     var P1 = ["Names", "Questions", "Count", "Invite"],
         P2 = ["Join", "Questions", "Begin"];
     function names() {
         var g = S.game;
         return g ? { p1: g.n1, p2: g.n2 } : { p1: S.draft.n1, p2: S.draft.n2 };
     }
+
     function myName() {
         var n = names();
         return S.seat === "p2" ? n.p2 : n.p1;
     }
+
     function otherName() {
         var n = names();
         return S.seat === "p2" ? n.p1 : n.p2;
     }
+
     function qCount() {
         return S.game && S.game.qs ? S.game.qs.length : 0;
     }
+
     function ringsSVG(id) {
         return (
             '<svg class="rings" viewBox="0 0 340 190" role="img" aria-label="Two overlapping circles, one for each partner"><defs><clipPath id="cp' +
@@ -193,6 +209,7 @@
             ')"/></svg>'
         );
     }
+
     function setD(id, d) {
         var a = 170 - d / 2,
             b = 170 + d / 2;
@@ -202,6 +219,7 @@
             if (e) e.setAttribute("cx", m[k]);
         }
     }
+
     function tween(id, from, to) {
         if (
             window.matchMedia &&
@@ -222,6 +240,7 @@
         }
         requestAnimationFrame(f);
     }
+    
     function copyText(text, anchorSel) {
         var done = function () {
             toast("Copied");
