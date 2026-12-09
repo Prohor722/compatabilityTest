@@ -23,4 +23,14 @@ class QuestionController extends Controller
         'question' => $question
     ]);
     }
+
+    public function getQuestionsByGame($gameId)
+    {
+        $questions = Question::where('game_id', $gameId)->get();
+
+        return response()->json([
+            'success' => true,
+            'questions' => $questions
+        ]);
+    }
 }
