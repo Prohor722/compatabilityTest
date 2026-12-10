@@ -368,10 +368,11 @@
             '<div class="btns"><button class="btn ghost" type="button" data-act="home">Back</button><button class="btn primary" type="submit">Continue</button></div></div></form></div>'
         );
     }
-    
+
     function noteBox() {
         return '<div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5" stroke-linecap="round"/></svg><div><b>Every question must have a Yes or No answer.</b><br>Good: "Do you like staying in on Fridays?" Not good: "What is your dream holiday?"</div></div>';
     }
+
     function qEditor(who, maxLeft) {
         return (
             noteBox() +
@@ -379,6 +380,7 @@
             '<div><p class="count" id="qcount"></p><div id="qlist" style="margin-top:8px"></div></div>'
         );
     }
+
     function listHTML() {
         var l = curList();
         if (!l.length)
@@ -401,15 +403,18 @@
             "</ul>"
         );
     }
+
     function paintList() {
         var e = $("#qlist");
         if (e) e.innerHTML = listHTML();
         var c = $("#qcount");
         if (c) c.textContent = curList().length + " of 10 added";
     }
+
     function curList() {
         return S.code ? (S.game && S.game.p2Qs) || [] : S.draft.qs;
     }
+    
     function vQuestions() {
         var n = names();
         return (
