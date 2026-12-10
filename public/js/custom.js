@@ -352,6 +352,7 @@
             '<ol class="how"><li><b>Answer apart</b>Yes, No or Maybe, in private.</li><li><b>Meet in the middle</b>One score, shown to both of you.</li><li><b>Reveal together</b>See who said what, question by question.</li></ol></section>'
         );
     }
+
     function vNames() {
         return (
             stepper(P1, 0) +
@@ -367,6 +368,7 @@
             '<div class="btns"><button class="btn ghost" type="button" data-act="home">Back</button><button class="btn primary" type="submit">Continue</button></div></div></form></div>'
         );
     }
+    
     function noteBox() {
         return '<div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5" stroke-linecap="round"/></svg><div><b>Every question must have a Yes or No answer.</b><br>Good: "Do you like staying in on Fridays?" Not good: "What is your dream holiday?"</div></div>';
     }
