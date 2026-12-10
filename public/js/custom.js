@@ -414,7 +414,7 @@
     function curList() {
         return S.code ? (S.game && S.game.p2Qs) || [] : S.draft.qs;
     }
-    
+
     function vQuestions() {
         var n = names();
         return (
@@ -429,10 +429,12 @@
             '<div class="btns"><button class="btn ghost" data-act="toNames">Back</button><button class="btn primary" data-act="toCount">Continue</button></div></div>'
         );
     }
+
     function countBounds() {
         var c = S.draft.qs.length;
         return { min: c + 10, max: c + 30 };
     }
+
     function vCount() {
         var b = countBounds();
         S.draft.total = Math.max(b.min, Math.min(b.max, S.draft.total));
@@ -465,6 +467,7 @@
             "</button></div></div>"
         );
     }
+    
     function paintCount() {
         var t = $("#tot");
         if (!t) return;
