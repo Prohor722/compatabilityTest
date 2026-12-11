@@ -506,7 +506,7 @@
             ? location.href.split("#")[0] + "#join-" + S.code
             : "";
     }
-    
+
     function inviteMsg() {
         var l = inviteLink();
         return (
@@ -519,6 +519,7 @@
             "."
         );
     }
+
     function vInvite() {
         var n = names();
         return (
@@ -536,6 +537,7 @@
             '<div id="invstat"></div></div>'
         );
     }
+    
     function paintInvite() {
         var e = $("#invstat");
         if (!e) return;
