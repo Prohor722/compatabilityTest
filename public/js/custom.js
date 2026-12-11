@@ -537,7 +537,7 @@
             '<div id="invstat"></div></div>'
         );
     }
-    
+
     function paintInvite() {
         var e = $("#invstat");
         if (!e) return;
@@ -556,6 +556,7 @@
                   esc(n.p2) +
                   " to join&hellip;</span></div>";
     }
+
     function vJoin() {
         var j = S.join,
             body = "";
@@ -588,6 +589,7 @@
         }
         return '<div class="panel">' + body + "</div>";
     }
+
     function vP2Q() {
         var n = names(),
             g = S.game;
@@ -609,6 +611,7 @@
             "</button></div></div>"
         );
     }
+    
     function paintP2() {
         paintList();
         var g = S.game,
