@@ -476,7 +476,7 @@
         $("#split").textContent =
             c + " yours + " + (S.draft.total - c) + " from us";
     }
-    
+
     function codeHTML(c) {
         return (
             '<div class="code" id="codeEl" aria-label="Invite code ' +
@@ -500,11 +500,13 @@
             "</div>"
         );
     }
+
     function inviteLink() {
         return /^https?:/.test(location.href)
             ? location.href.split("#")[0] + "#join-" + S.code
             : "";
     }
+    
     function inviteMsg() {
         var l = inviteLink();
         return (
