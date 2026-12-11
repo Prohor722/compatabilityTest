@@ -611,7 +611,7 @@
             "</button></div></div>"
         );
     }
-    
+
     function paintP2() {
         paintList();
         var g = S.game,
@@ -630,6 +630,7 @@
                 (g.p2Qs || []).length +
                 " from you, the rest from us).";
     }
+
     function vPlay() {
         var g = S.game,
             n = g.qs.length;
@@ -650,6 +651,7 @@
             " cannot see your answers yet.</span></div></div>"
         );
     }
+    
     function paintPlay() {
         var g = S.game,
             n = g.qs.length,
