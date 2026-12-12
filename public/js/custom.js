@@ -651,7 +651,7 @@
             " cannot see your answers yet.</span></div></div>"
         );
     }
-    
+
     function paintPlay() {
         var g = S.game,
             n = g.qs.length,
@@ -670,6 +670,7 @@
             b.classList.toggle("sel", b.dataset.v === cur);
         });
     }
+
     function vWait() {
         var o = S.other,
             c = o && o.a ? Object.keys(o.a).length : 0;
@@ -685,6 +686,7 @@
             "<span>Your score appears when you are both done</span></div></div>"
         );
     }
+    
     function vScore() {
         var r = results(),
             n = names();
