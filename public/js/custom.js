@@ -686,7 +686,7 @@
             "<span>Your score appears when you are both done</span></div></div>"
         );
     }
-    
+
     function vScore() {
         var r = results(),
             n = names();
@@ -714,6 +714,7 @@
             '<p class="count" style="text-align:center">Everything is shown to both of you once you have both pressed Reveal.</p></div>'
         );
     }
+
     function paintScore() {
         var e = $("#rdy");
         if (e)
@@ -724,6 +725,7 @@
                       " is ready to reveal.</div>"
                     : "";
     }
+    
     function chipHTML(v, show) {
         if (!show)
             return '<span class="chip hid"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Hidden</span>';
