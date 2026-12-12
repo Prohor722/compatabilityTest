@@ -734,7 +734,7 @@
         if (v === "maybe") return '<span class="chip maybe">Maybe</span>';
         return '<span class="chip hid">No answer</span>';
     }
-    
+
     function vReveal() {
         var g = S.game,
             n = names(),
@@ -807,6 +807,7 @@
             '</button><button class="btn ghost" data-act="home">Leave room</button></div></div>'
         );
     }
+    
     function vLoading() {
         return (
             '<div class="panel" style="text-align:center;align-items:center"><div class="pulse">' +
