@@ -725,7 +725,7 @@
                       " is ready to reveal.</div>"
                     : "";
     }
-    
+
     function chipHTML(v, show) {
         if (!show)
             return '<span class="chip hid"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Hidden</span>';
@@ -734,6 +734,7 @@
         if (v === "maybe") return '<span class="chip maybe">Maybe</span>';
         return '<span class="chip hid">No answer</span>';
     }
+    
     function vReveal() {
         var g = S.game,
             n = names(),
