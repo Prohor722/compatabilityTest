@@ -815,7 +815,7 @@
             '<span id="ltxt">Opening your room&hellip;</span></div></div>'
         );
     }
-    
+
     function vFatal() {
         return '<div class="panel"><h2>We lost the connection</h2><p class="sub">Your answers so far are saved. Check your connection and open the room again.</p><div class="btns"><button class="btn primary" data-act="reload">Reopen room</button><button class="btn ghost" data-act="home">Back to start</button></div></div>';
     }
@@ -835,10 +835,12 @@
         loading: vLoading,
         fatal: vFatal,
     };
+
     function renderScreen(k) {
         main.innerHTML = VIEWS[k]();
         afterRender(k);
     }
+    
     function afterRender(k) {
         if (k === "questions") paintList();
         if (k === "count") paintCount();
