@@ -840,7 +840,7 @@
         main.innerHTML = VIEWS[k]();
         afterRender(k);
     }
-    
+
     function afterRender(k) {
         if (k === "questions") paintList();
         if (k === "count") paintCount();
@@ -871,12 +871,14 @@
             }, 10000);
         }
     }
+
     function updateScreen(k) {
         if (k === "invite") paintInvite();
         else if (k === "p2q") paintP2();
         else if (k === "score") paintScore();
         else if (k === "wait" || k === "reveal") renderScreen(k);
     }
+    
     function sync() {
         var k = key();
         if (k !== S.screen) {
