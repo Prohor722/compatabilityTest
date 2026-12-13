@@ -878,7 +878,7 @@
         else if (k === "score") paintScore();
         else if (k === "wait" || k === "reveal") renderScreen(k);
     }
-    
+
     function sync() {
         var k = key();
         if (k !== S.screen) {
@@ -891,6 +891,7 @@
             ? '<span class="chip-room">Room ' + S.code + "</span>"
             : "";
     }
+    
     function notice() {
         var e = $("#notice"),
             t = "";
