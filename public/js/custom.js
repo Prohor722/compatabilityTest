@@ -891,7 +891,7 @@
             ? '<span class="chip-room">Room ' + S.code + "</span>"
             : "";
     }
-    
+
     function notice() {
         var e = $("#notice"),
             t = "";
@@ -918,6 +918,7 @@
     function otherSeat() {
         return S.seat === "p1" ? "p2" : "p1";
     }
+    
     function write(patch) {
         S.wq = S.wq
             .then(function () {
