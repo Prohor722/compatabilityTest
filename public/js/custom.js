@@ -940,6 +940,7 @@
                 toast("Could not save your answer.");
             });
     }
+    
     function subscribeGame() {
         S.subs.forEach(function (u) {
             u();
