@@ -985,6 +985,7 @@
         S.qi = 0;
         S.confirm = false;
     }
+    
     function subscribeAnswers() {
         S.ansSubs.push(
             db.doc("answers/" + ansId(S.seat)).onSnapshot(
