@@ -1041,7 +1041,7 @@
         subscribeGame();
         sync();
     }
-    
+
     function leave() {
         S.subs.forEach(function (u) {
             u();
@@ -1066,6 +1066,7 @@
         } catch (e) {}
         sync();
     }
+    
     function buildQs(g, total) {
         var c = [].concat(
             (g.p1Qs || []).map(function (t) {
