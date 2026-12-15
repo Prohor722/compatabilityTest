@@ -985,7 +985,7 @@
         S.qi = 0;
         S.confirm = false;
     }
-    
+
     function subscribeAnswers() {
         S.ansSubs.push(
             db.doc("answers/" + ansId(S.seat)).onSnapshot(
@@ -1028,6 +1028,7 @@
             ),
         );
     }
+
     function enterRoom(code, seat) {
         S.code = code;
         S.seat = seat;
@@ -1040,6 +1041,7 @@
         subscribeGame();
         sync();
     }
+    
     function leave() {
         S.subs.forEach(function (u) {
             u();
