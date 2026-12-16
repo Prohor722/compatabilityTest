@@ -1264,7 +1264,7 @@
             enterRoom(c, s);
         },
     };
-    
+
     document.addEventListener("click", function (e) {
         var b = e.target.closest("[data-act]");
         if (!b || b.disabled) return;
@@ -1283,6 +1283,7 @@
             if (S.screen === "count") paintCount();
         }
     }
+    
     function addQuestion() {
         var inp = $("#qin"),
             err = $("#err"),
