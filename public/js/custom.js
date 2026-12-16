@@ -1400,12 +1400,13 @@
             }
         },
     };
-    
+
     document.addEventListener("submit", function (e) {
         e.preventDefault();
         var f = FORMS[e.target.id];
         if (f) f();
     });
+    
     document.addEventListener("input", function (e) {
         var t = e.target;
         if (t.id === "rng") {
