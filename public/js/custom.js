@@ -1084,7 +1084,7 @@
             });
         return { qs: shuffle(c.concat(sys)), total: n };
     }
-    
+
     function needDb() {
         if (!db) {
             toast("Live play is not available in this view.");
@@ -1264,6 +1264,7 @@
             enterRoom(c, s);
         },
     };
+    
     document.addEventListener("click", function (e) {
         var b = e.target.closest("[data-act]");
         if (!b || b.disabled) return;
