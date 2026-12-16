@@ -1066,7 +1066,7 @@
         } catch (e) {}
         sync();
     }
-    
+
     function buildQs(g, total) {
         var c = [].concat(
             (g.p1Qs || []).map(function (t) {
@@ -1084,6 +1084,7 @@
             });
         return { qs: shuffle(c.concat(sys)), total: n };
     }
+    
     function needDb() {
         if (!db) {
             toast("Live play is not available in this view.");
