@@ -1283,7 +1283,7 @@
             if (S.screen === "count") paintCount();
         }
     }
-    
+
     function addQuestion() {
         var inp = $("#qin"),
             err = $("#err"),
@@ -1313,6 +1313,7 @@
         $("#warn").textContent = "";
         inp.focus();
     }
+
     var FORMS = {
         fNames: function () {
             var a = $("#n1").value.trim(),
@@ -1399,6 +1400,7 @@
             }
         },
     };
+    
     document.addEventListener("submit", function (e) {
         e.preventDefault();
         var f = FORMS[e.target.id];
