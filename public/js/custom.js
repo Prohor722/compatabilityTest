@@ -1423,7 +1423,7 @@
             t.value = t.value.toUpperCase();
         }
     });
-    
+
     document.addEventListener("change", function (e) {
         if (e.target.id === "maybe") S.draft.maybe = e.target.checked;
     });
@@ -1462,4 +1462,5 @@
             sync();
         }
     })();
+    
 })();
