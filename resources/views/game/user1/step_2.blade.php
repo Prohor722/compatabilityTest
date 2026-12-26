@@ -42,23 +42,6 @@
             <p class="err" id="err" role="alert"></p>
         </form>
 
-        <div>
-            @if (count($questions) > 0)
-                <p class="count" id="qcount">{{ count($questions) }} question's added</p>
-            @endif
-            <div id="qlist" style="margin-top:8px">
-                <ul class="qs">
-                    @foreach ($questions as $question)
-                        <li>
-                            <span>{{ $question }}</span>
-                            <button class="rm" data-act="rmq" data-i="0"
-                                aria-label="Remove question: {{ $question }}">×
-                            </button>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        </div>
         <label class="switch" for="maybe">
             <input type="checkbox" id="maybe" checked="">
             <span>
