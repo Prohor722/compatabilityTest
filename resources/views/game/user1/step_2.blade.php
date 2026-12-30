@@ -11,6 +11,13 @@
                 can add some too when they join.
             </p>
         </div>
+        <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 8v5M12 16.5v.5" stroke-linecap="round"></path>
+            </svg>
+            <div><b>Every question must have a Yes or No answer.</b><br>Good: "Do you like staying in on Fridays?" Not
+                good: "What is your dream holiday?"</div>
+        </div>
 
         <form id="fQ" action="{{ route('questions.store') }}" method="POST" novalidate>
             @csrf
