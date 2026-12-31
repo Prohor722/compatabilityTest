@@ -2,15 +2,7 @@
 
 @section('user1-contents')
     <div class="panel add-ques-section">
-        <div>
-            <h2>Add your own question</h2>
-            <p class="sub">Ask what you really want to know.
-                <i>
-                    <strong>{{ $partnerName }}</strong>
-                </i>
-                can add some too when they join.
-            </p>
-        </div>
+
         <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M12 8v5M12 16.5v.5" stroke-linecap="round"></path>
